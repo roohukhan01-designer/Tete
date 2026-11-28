@@ -51,6 +51,7 @@ fun GameScreen(vm: GameViewModel, onExit: () -> Unit) {
         BoxWithConstraints(Modifier.fillMaxSize().systemBarsPadding()) {
             val side = minOf(maxWidth - 16.dp, maxHeight - 320.dp).coerceAtLeast(240.dp)
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                val columnScope = this
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     CircleIconButton("\u2630", { menu = true })
                     Text("LUDO NIGHT", color = Color(0xCCFFFFFF), fontSize = 13.sp, fontWeight = FontWeight.Black,
@@ -64,8 +65,10 @@ fun GameScreen(vm: GameViewModel, onExit: () -> Unit) {
                 Spacer(Modifier.height(10.dp))
                 SeatRow(ui, PlayerColor.BLUE, PlayerColor.YELLOW, vm.rollMs, prefs.diceSkin.value, onDice, Modifier.width(side))
                 Box(Modifier.height(30.dp), contentAlignment = Alignment.Center) {
-                    AnimatedVisibility(ui.banner != null, enter = fadeIn() + slideInVertically { it / 2 }, exit = fadeOut()) {
-                        Text(ui.banner ?: "", color = Palette.accent, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    with(columnScope) {
+                        AnimatedVisibility(ui.banner != null, enter = fadeIn() + slideInVertically { it / 2 }, exit = fadeOut()) {
+                            Text(ui.banner ?: "", color = Palette.accent, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        }
                     }
                 }
                 Spacer(Modifier.weight(1f))
